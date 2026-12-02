@@ -231,7 +231,7 @@ $zoom-time: .6s;
 .platform--deezer        { --brand: #c792ff; }
 .platform--amazon-music  { --brand: #80e2e7; }
 
-// a play button was pressed: the links glow once as they arrive on screen
+// a play button was pressed: the links glow once as they arrive on screen 
 .rel__listen.is-flash .platforms { animation: listen-glow 1.4s var(--ease-out) .2s; }   // main.js starts it as the list arrives; glows .2s later
 @keyframes listen-glow {
   30% { box-shadow: 0 0 0 2px var(--accent), 0 0 50px -6px rgba(115, 194, 251, .55); }
