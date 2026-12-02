@@ -2,11 +2,11 @@
 //  Section contents (music, gigs, videos, about) + the 404 page
 // ------------------------------------------------------------
 
-// One gentle ease for the image zooms. A sharp ease-out squeezes nearly all of
-// the 4% growth into the first few frames and leaves the rest as sub-pixel
-// creep, which looks like stepping; this curve spreads it over the whole time.
-$zoom-ease: cubic-bezier(.4, 0, .2, 1);
-$zoom-time: 1.1s;
+// One motion for the image zooms: a single ease-out-cubic over a short time.
+// It starts moving at once and settles early, so there is no long, slow tail
+// of sub-pixel movement (that tail is what reads as "many little zooms").
+$zoom-ease: cubic-bezier(.33, 1, .68, 1);
+$zoom-time: .6s;
 
 .page-hero {
   padding: calc(var(--header-h) + 70px) var(--gutter) 56px; text-align: center;
@@ -106,7 +106,7 @@ $zoom-time: 1.1s;
 .video { margin: 0; }
 .video__poster, .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
 .video__poster { @extend %zoom-frame; position: relative; padding: 0; cursor: pointer;
-  img { @extend %zoom-img; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform $zoom-time $zoom-ease, opacity .4s; }
+  img { @extend %zoom-img; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform $zoom-time $zoom-ease, opacity $zoom-time $zoom-ease; }
   &:hover img { transform: scale(1.04); opacity: 1; } }
 .video__play {
   position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
