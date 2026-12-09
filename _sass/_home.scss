@@ -1,0 +1,100 @@
+// ------------------------------------------------------------
+//  HOME — one long page: hero, then the sections from /pages
+// ------------------------------------------------------------
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--bg); }
+
+// Big picture stays still. Two soft stage lights hang above it and swing
+// slowly across, out of step with each other (only the beams move).
+.hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media::before, .hero__media::after {
+  content: ""; position: absolute; z-index: 1; top: -12%; height: 150%; width: 90vh; pointer-events: none;
+  transform-origin: 50% 0; will-change: transform;
+  background: conic-gradient(at 50% 0, transparent 166deg, var(--beam) 180deg, transparent 194deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 92%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 92%);
+}
+.hero__media::before {
+  --beam: rgba(115, 194, 251, .30); left: calc(28% - 45vh);
+  animation: stage-swing 19s ease-in-out -4s infinite alternate;
+}
+.hero__media::after {
+  --beam: rgba(115, 194, 251, .35); left: calc(74% - 45vh);
+  animation: stage-swing 27s ease-in-out -15s infinite alternate-reverse;
+}
+.hero.is-offscreen .hero__media::before, .hero.is-offscreen .hero__media::after,
+.hero.is-offscreen .scroll-cue svg { animation-play-state: paused; }   // see main.js
+@keyframes stage-swing {
+  from { transform: rotate(-24deg); }
+  to   { transform: rotate(24deg); }
+}
+// legibility shade only behind the text corner (static)
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top right, rgba(7, 12, 20, .78) 0%, rgba(7, 12, 20, 0) 55%),
+              linear-gradient(to bottom, rgba(7, 12, 20, .55) 0, rgba(7, 12, 20, 0) 22%);
+}
+
+.hero__content {
+  position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(96px, 14vh, 140px); right: var(--gutter);
+  max-width: 760px;
+}
+.hero__title {
+  font-size: clamp(2.3rem, 6.4vw, 5.2rem); font-weight: 700; letter-spacing: -.035em; line-height: 1;
+  margin-bottom: .45em;
+}
+.hero .btn svg { stroke-width: 2; }
+
+// "↓ Scroll for more ↓"
+.scroll-cue {
+  position: absolute; z-index: 3; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  font-size: 1rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s;
+  svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    animation: cue-bounce 1.6s ease-in-out infinite; }
+  svg:last-child { animation-delay: .15s; }
+  &:hover { color: var(--accent); }
+}
+@keyframes cue-bounce { 0%, 100% { transform: translateY(-3px); opacity: .5; } 50% { transform: translateY(4px); opacity: 1; } }
+
+@media (max-width: 760px) {
+  .hero__content { bottom: 92px; }
+  .scroll-cue { font-size: .82rem; gap: 10px; svg { width: 20px; height: 20px; } }
+}
+
+// Sections
+// little room on top: a section snaps just under the header with its title close to the line
+.section { padding: clamp(26px, 3.2vw, 42px) var(--gutter) clamp(72px, 9vw, 110px); }
+.section--alt { background: var(--bg-2); }
+.section__inner { max-width: var(--max); margin: 0 auto; }
+// Live!: the social icons fold away there (main.js), so the header is shorter
+// by --social-h; land that much higher so the title still sits just under it
+#live { scroll-margin-top: calc(-1 * var(--social-h)); }
+.section__head { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 28px; }
+// Live! heading in fluorescent yellow (only the section title, not the menu)
+.section--live .section__head .display { color: var(--live); text-shadow: 0 0 30px rgba(230, 255, 46, .28);
+  .bang { color: var(--ink); text-shadow: none; } }   // the "!" stays white
+.section__sub { margin: 10px 0 0; color: var(--muted); letter-spacing: .16em; text-transform: uppercase; font-size: .78rem; }
+
+// Mailing list
+.mailing {
+  padding: clamp(70px, 9vw, 110px) var(--gutter); text-align: center;
+  background: linear-gradient(135deg, rgba(115, 194, 251, .16), rgba(115, 194, 251, .03)), var(--bg-2);
+  border-top: 1px solid var(--line);
+  .mailing__inner { max-width: 680px; margin: 0 auto; }
+  .display { margin-bottom: .35em; }
+  p { color: var(--muted); }
+}
+.mailing__form {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 26px auto 0; max-width: 520px;
+  input {
+    flex: 1 1 250px; min-width: 0; padding: .95em 1.2em; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(234, 243, 251, .04); color: var(--ink); font: inherit; outline: none;
+    &:focus { border-color: var(--accent); }
+    &::placeholder { color: var(--muted); }
+  }
+}
+
+.site-footer { padding: 34px var(--gutter); text-align: center; border-top: 1px solid var(--line);
+  p { margin: 0; font-size: 16px; color: var(--muted); } }
